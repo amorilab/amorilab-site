@@ -67,3 +67,8 @@ images, PDF; up to 5 files, 25 MB total) arrive as email attachments. The forms 
 
 Any static server works from the repo folder, for example `npx serve .`, then open http://localhost:3000.
 The store needs a server (not a double-clicked file) because it loads `data/products.json`.
+
+## After changing the CSS or JavaScript
+
+Bump the `?v=` number on the `site.css` and `site.js` links in every page (for example `?v=3` to `?v=4`),
+so visitors' browsers load the new files instead of a cached copy.
