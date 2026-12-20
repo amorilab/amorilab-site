@@ -1,7 +1,9 @@
 // Cloudflare Worker for the w3fde.com print request and store order forms.
 // Deploy from this folder:  npx wrangler deploy
-// Then add the two secrets:  npx wrangler secret put TURNSTILE_SECRET
-//                            npx wrangler secret put RESEND_API_KEY
+// Then add the three secrets (kept out of this public repo):
+//   npx wrangler secret put TO_EMAIL          the inbox that receives requests
+//   npx wrangler secret put TURNSTILE_SECRET
+//   npx wrangler secret put RESEND_API_KEY
 {
   "name": "amorilab-forms",
   "main": "amorilab-forms.js",
@@ -10,8 +12,7 @@
   "routes": [{ "pattern": "forms.w3fde.com", "custom_domain": true }],
   "vars": {
     "ALLOWED_ORIGINS": "https://w3fde.com,https://www.w3fde.com",
-    // Change these two before deploying.
-    "TO_EMAIL": "you@example.com",
+    // The sender's domain (w3fde.com) must be verified in Resend.
     "FROM_EMAIL": "Crafts by Whit <prints@w3fde.com>"
   },
   "observability": { "enabled": true }

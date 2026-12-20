@@ -6,7 +6,7 @@ const CONFIG = {
   // Where the forms Worker answers (worker/amorilab-forms.js).
   formsEndpoint: "https://forms.w3fde.com",
   // Cloudflare Turnstile site key (public). Leave empty until Turnstile is set up.
-  turnstileSiteKey: "",
+  turnstileSiteKey: "0x4AAAAAAGP_QDD1QbATi02U",
 };
 
 const MAX_FILES = 5;

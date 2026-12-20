@@ -8,7 +8,7 @@
  * Settings (wrangler secret put / Worker > Settings > Variables and Secrets):
  *   TURNSTILE_SECRET  (Secret)  Turnstile secret key
  *   RESEND_API_KEY    (Secret)  Resend API key
- *   TO_EMAIL          (Text)    where submissions go (set in wrangler.jsonc or the dashboard)
+ *   TO_EMAIL          (Secret)  where submissions go (kept secret so it is not in the public repo)
  *   FROM_EMAIL        (Text)    sender, e.g. Crafts by Whit <prints@w3fde.com> (domain verified in Resend)
  *   ALLOWED_ORIGINS   (Text)    comma-separated, e.g. https://w3fde.com,https://www.w3fde.com
  */

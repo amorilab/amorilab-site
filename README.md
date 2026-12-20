@@ -51,12 +51,12 @@ images, PDF; up to 5 files, 25 MB total) arrive as email attachments. The forms 
    Keep the site key and secret key.
 2. **Resend:** add and verify `w3fde.com` as a sending domain (Resend shows the DNS records to add in
    Cloudflare). Create an API key, or reuse the TARA one.
-3. **Worker settings:** in `worker/wrangler.jsonc`, set `TO_EMAIL` to the inbox that should receive
-   requests and check `FROM_EMAIL`.
+3. **Worker settings:** check `FROM_EMAIL` in `worker/wrangler.jsonc`. The receiving inbox is a secret (step 4), so it stays out of this public repo.
 4. **Deploy** from the `worker` folder:
    ```bash
    npx wrangler login
    npx wrangler deploy
+   npx wrangler secret put TO_EMAIL
    npx wrangler secret put TURNSTILE_SECRET
    npx wrangler secret put RESEND_API_KEY
    ```
