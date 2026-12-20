@@ -9,7 +9,7 @@
       "image": "/assets/uploads/motorola-xpr7550e-portable-two-way-radio-display-keypad-ip68-913058.webp",
       "hidden": false,
       "id": "XPR7550EUHF",
-      "sample": true
+      "sample": false
     },
     {
       "name": "MMDVM Hotspot Case",
@@ -19,7 +19,7 @@
       "description": "Vented case for a Raspberry Pi Zero hotspot with an MMDVM board, with an opening for the display.",
       "hidden": false,
       "id": "hotspot-case",
-      "sample": true
+      "sample": false
     },
     {
       "name": "Custom Callsign Desk Plate",
@@ -29,7 +29,7 @@
       "description": "Raised two-color nameplate with your callsign and name. Tell me the text when you order.",
       "hidden": false,
       "id": "callsign-plate",
-      "sample": true
+      "sample": false
     },
     {
       "name": "Coax Cable Clips (10 pack)",
@@ -39,7 +39,7 @@
       "description": "Screw-mount clips that keep coax and power runs tidy along a desk or wall.",
       "hidden": false,
       "id": "coax-clips",
-      "sample": true
+      "sample": false
     },
     {
       "name": "Mobile Mic Hanger Bracket",
@@ -49,7 +49,7 @@
       "description": "ASA bracket for hanging a mobile radio microphone in a vehicle. Heat and UV resistant.",
       "hidden": false,
       "id": "mic-hanger",
-      "sample": true
+      "sample": false
     },
     {
       "name": "AllStar Node Pi Case",
@@ -59,7 +59,7 @@
       "description": "Raspberry Pi 4 case with room for a USB radio interface, built for AllStarLink nodes.",
       "hidden": false,
       "id": "pi-node-case",
-      "sample": true
+      "sample": false
     }
   ]
 }
