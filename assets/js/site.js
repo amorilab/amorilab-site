@@ -79,6 +79,11 @@ function renderTurnstile(el) {
   })));
 }
 
+// Photo paths from Pages CMS or typed by hand: make relative ones site-absolute.
+function mediaUrl(src) {
+  return /^(https?:)?\/\//.test(src) || src.startsWith("/") ? src : "/" + src;
+}
+
 /* ---------------- File picker (print form) ---------------- */
 function setupFiles(form) {
   const input = form.querySelector("#p-files");
@@ -194,7 +199,7 @@ async function setupStore() {
   let items = [];
   try {
     const res = await fetch("/data/products.json", { cache: "no-cache" });
-    items = (await res.json()).products || [];
+    items = ((await res.json()).products || []).filter((p) => p && p.name && !p.hidden);
   } catch {
     grid.innerHTML = '<p class="empty">The store couldn\'t load. Please refresh the page.</p>';
     return;
@@ -246,7 +251,7 @@ async function setupStore() {
     img.className = "product-img";
     if (p.image) {
       const i = document.createElement("img");
-      i.src = p.image; i.alt = p.name; i.loading = "lazy";
+      i.src = mediaUrl(p.image); i.alt = p.name; i.loading = "lazy";
       img.append(i);
     } else {
       img.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.3 7L12 12l8.7-5M12 22V12"/></svg>';
@@ -279,7 +284,7 @@ async function setupStore() {
   function openOrder(p) {
     document.getElementById("order-item").textContent = p.name;
     document.getElementById("order-price").textContent = money(p.price);
-    document.getElementById("order-item-field").value = `${p.name} (${p.id})`;
+    document.getElementById("order-item-field").value = p.id ? `${p.name} (${p.id})` : p.name;
     document.getElementById("order-price-field").value = money(p.price);
     const note = orderForm.querySelector(".notice");
     note.className = "notice"; note.textContent = "";
@@ -298,7 +303,7 @@ async function setupGallery() {
   let pieces = [];
   try {
     const res = await fetch("/data/crafts.json", { cache: "no-cache" });
-    pieces = (await res.json()).pieces || [];
+    pieces = ((await res.json()).pieces || []).filter((p) => p && p.title && !p.hidden);
   } catch {
     grid.innerHTML = '<p class="empty">The gallery couldn\'t load. Please refresh the page.</p>';
     return;
@@ -359,7 +364,7 @@ async function setupGallery() {
 function pieceImage(p) {
   if (p.image) {
     const i = document.createElement("img");
-    i.src = p.image; i.alt = p.title; i.loading = "lazy";
+    i.src = mediaUrl(p.image); i.alt = p.title; i.loading = "lazy";
     return i;
   }
   const t = document.createElement("template");

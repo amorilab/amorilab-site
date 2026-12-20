@@ -13,32 +13,29 @@ Plain HTML, CSS and JavaScript with no build step, hosted on GitHub Pages.
 | `lab.html` | Inside the lab |
 | `print-shop.html` | 3D print shop and print request form |
 | `store.html` | Store listings and "Request to buy" form |
-| `crafts.html` | Crafts by Whit gallery (pieces live in `data/crafts.json`, photos in `assets/img/crafts/`) |
+| `crafts.html` | Crafts by Whit gallery (pieces live in `data/crafts.json`; edit them in Pages CMS) |
 | `404.html` | Page not found |
 
 Styles are in `assets/css/site.css`, and the menu, forms and store code is in `assets/js/site.js`.
 Each page has its own copy of the header menu and footer, so a menu change has to be made in every page.
 
-## Editing the store
+## Editing the store and gallery (Pages CMS)
 
-Store items live in `data/products.json`. Each item looks like this:
+The easy way is [Pages CMS](https://app.pagescms.org): sign in with GitHub, open
+`amorilab/amorilab-site`, and you'll see **Store** and **Crafts by Whit gallery**.
 
-```json
-{
-  "id": "ht-desk-stand",
-  "name": "Handheld Radio Desk Stand",
-  "category": "Radio accessories",
-  "price": 12.00,
-  "status": "in-stock",
-  "description": "Holds a handheld radio upright on your desk.",
-  "image": "/assets/img/products/ht-desk-stand.jpg"
-}
-```
+- Add, edit, reorder (drag) or delete items, and upload a photo for each. Saving commits to GitHub,
+  and w3fde.com updates a minute or two later.
+- Photos go to `assets/uploads/`. Store photos look best landscape (4:3), gallery photos square.
+  Phone photos are fine but large; shrinking them to about 1600 px wide first makes pages load faster.
+- **Availability**: In stock, Made to order, or Sold out (sold-out items show but can't be requested).
+- **Hide** takes an item off the site without deleting it.
+- Categories become the filter buttons automatically, so spell each one the same way every time.
+- The yellow "sample" banner shows while any entry is marked as a sample. Delete the samples once
+  real entries are in.
+- The settings for these forms are in `.pages.yml`.
 
-- `status` is `in-stock`, `made-to-order` or `sold-out` (sold-out items show but can't be requested).
-- `image` is optional. Put photos in `assets/img/products/`; a 4:3 shape looks best.
-- Categories become the filter buttons automatically.
-- The yellow "sample listings" banner shows while any item has `"sample": true`.
+The same data can be edited by hand in `data/products.json` and `data/crafts.json`.
 
 ## Forms (print requests and store orders)
 

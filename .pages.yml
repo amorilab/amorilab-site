@@ -1,0 +1,71 @@
+# Pages CMS configuration (https://pagescms.org)
+# Sign in at app.pagescms.org with GitHub and open amorilab/amorilab-site.
+# "Store" and "Crafts by Whit gallery" show up as simple forms. Saving commits
+# to GitHub, and w3fde.com updates a minute or two later.
+
+media:
+  input: assets/uploads
+  output: /assets/uploads
+
+content:
+  # ---------------------------------------------------------------- STORE
+  - name: store
+    label: Store
+    type: file
+    path: data/products.json
+    format: json
+    fields:
+      - name: products
+        label: Items for sale
+        description: Drag items to change their order on the store page. Landscape photos (4:3) look best.
+        type: object
+        list: true
+        fields:
+          - { name: name, label: Item name, type: string, required: true }
+          - name: category
+            label: Category
+            description: Items are grouped into filter buttons by category, so spell each one the same way every time (e.g. "Radio accessories", "Home & desk", "Gifts").
+            type: string
+            required: true
+          - { name: price, label: Price in dollars (e.g. 12.50), type: number, required: true }
+          - name: status
+            label: Availability
+            type: select
+            default: in-stock
+            options:
+              values:
+                - { value: in-stock, label: In stock }
+                - { value: made-to-order, label: Made to order }
+                - { value: sold-out, label: Sold out }
+          - { name: description, label: Description, type: text }
+          - { name: image, label: Photo, type: image }
+          - { name: hidden, label: Hide this item from the store, type: boolean, default: false }
+          - name: id
+            label: Item code (optional)
+            description: Shown in order emails so you know exactly which item someone wants. Leave empty to use the item name.
+            type: string
+          - { name: sample, label: Sample item (delete sample items once your real ones are in), type: boolean, default: false }
+
+  # ---------------------------------------------------------------- GALLERY
+  - name: crafts
+    label: Crafts by Whit gallery
+    type: file
+    path: data/crafts.json
+    format: json
+    fields:
+      - name: pieces
+        label: Gallery pieces
+        description: Drag pieces to change their order in the gallery. Square photos look best.
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Title, type: string, required: true }
+          - name: category
+            label: Category
+            description: Pieces are grouped into filter buttons by category, so spell each one the same way every time (e.g. "3D prints", "Quilting", "Sewing", "Baking").
+            type: string
+            required: true
+          - { name: description, label: Description, type: text }
+          - { name: image, label: Photo, type: image }
+          - { name: hidden, label: Hide this piece from the gallery, type: boolean, default: false }
+          - { name: sample, label: Sample piece (delete sample pieces once your real ones are in), type: boolean, default: false }
