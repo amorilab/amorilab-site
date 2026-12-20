@@ -67,7 +67,16 @@ function setupTurnstile() {
 function renderTurnstile(el) {
   if (!turnstileReady || widgets.has(el)) return;
   widgets.set(el, null);
-  turnstileReady.then(() => widgets.set(el, window.turnstile.render(el, { sitekey: CONFIG.turnstileSiteKey })));
+  turnstileReady.then(() => widgets.set(el, window.turnstile.render(el, {
+    sitekey: CONFIG.turnstileSiteKey,
+    "error-callback": (code) => {
+      console.warn("Turnstile error", code);
+      const form = el.closest("form");
+      notify(form && form.querySelector(".notice"), "err",
+        "The security check couldn't load. Please refresh the page and try again.");
+      return true; // handled, so Turnstile doesn't throw
+    },
+  })));
 }
 
 /* ---------------- File picker (print form) ---------------- */
