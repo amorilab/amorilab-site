@@ -1,64 +1,64 @@
 {
-  "_help": "Store listings. Each item needs id, name, price and category. status is one of: in-stock, made-to-order, sold-out. image is optional (a path like /assets/img/products/stand.jpg). Delete sample: true from an item once it's real; the sample banner disappears when no item has it.",
   "products": [
     {
-      "id": "ht-desk-stand",
-      "name": "Handheld Radio Desk Stand",
-      "category": "Radio accessories",
-      "price": 12.00,
+      "name": "XPR 7550E ",
+      "category": "Radio ",
+      "price": 200,
       "status": "in-stock",
-      "description": "Holds a handheld radio upright on your desk or bench, with a slot for the charger cable.",
-      "image": "",
+      "description": "UHF XPR 7550E 403-512 Mhz comes with an antenna no battery. \nClean Condition ",
+      "image": "/assets/uploads/motorola-xpr7550e-portable-two-way-radio-display-keypad-ip68-913058.webp",
+      "hidden": false,
+      "id": "XPR7550EUHF",
       "sample": true
     },
     {
-      "id": "hotspot-case",
       "name": "MMDVM Hotspot Case",
       "category": "Radio accessories",
-      "price": 15.00,
+      "price": 15,
       "status": "made-to-order",
       "description": "Vented case for a Raspberry Pi Zero hotspot with an MMDVM board, with an opening for the display.",
-      "image": "",
+      "hidden": false,
+      "id": "hotspot-case",
       "sample": true
     },
     {
-      "id": "callsign-plate",
       "name": "Custom Callsign Desk Plate",
       "category": "Custom & gifts",
-      "price": 18.00,
+      "price": 18,
       "status": "made-to-order",
       "description": "Raised two-color nameplate with your callsign and name. Tell me the text when you order.",
-      "image": "",
+      "hidden": false,
+      "id": "callsign-plate",
       "sample": true
     },
     {
-      "id": "coax-clips",
       "name": "Coax Cable Clips (10 pack)",
       "category": "Shack & bench",
-      "price": 8.00,
+      "price": 8,
       "status": "in-stock",
       "description": "Screw-mount clips that keep coax and power runs tidy along a desk or wall.",
-      "image": "",
+      "hidden": false,
+      "id": "coax-clips",
       "sample": true
     },
     {
-      "id": "mic-hanger",
       "name": "Mobile Mic Hanger Bracket",
       "category": "Radio accessories",
-      "price": 10.00,
+      "price": 10,
       "status": "in-stock",
       "description": "ASA bracket for hanging a mobile radio microphone in a vehicle. Heat and UV resistant.",
-      "image": "",
+      "hidden": false,
+      "id": "mic-hanger",
       "sample": true
     },
     {
-      "id": "pi-node-case",
       "name": "AllStar Node Pi Case",
       "category": "Shack & bench",
-      "price": 20.00,
+      "price": 20,
       "status": "sold-out",
       "description": "Raspberry Pi 4 case with room for a USB radio interface, built for AllStarLink nodes.",
-      "image": "",
+      "hidden": false,
+      "id": "pi-node-case",
       "sample": true
     }
   ]
