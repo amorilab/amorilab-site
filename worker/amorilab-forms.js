@@ -102,12 +102,18 @@ export default {
     const item = kind === "order" ? " · " + clean(String(form.get("Item") || ""), 100) : "";
     const subject = def.subject + " from " + who + item;
 
+    const to = recipients(env.TO_EMAIL);
+    if (!to.length) {
+      console.log("TO_EMAIL has no usable address", describeShape(env.TO_EMAIL));
+      return reply(500, { success: false, message: "The form service isn't fully set up yet." });
+    }
+
     const sent = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: { Authorization: "Bearer " + env.RESEND_API_KEY, "Content-Type": "application/json" },
       body: JSON.stringify({
         from: env.FROM_EMAIL,
-        to: env.TO_EMAIL.split(",").map((s) => s.trim()).filter(Boolean),
+        to,
         reply_to: replyTo,
         subject,
         html: emailHtml(subject, fields, files),
@@ -122,6 +128,18 @@ export default {
     return reply(200, { success: true });
   },
 };
+
+// Accepts "a@x.com", "a@x.com, b@y.com", "a@x.com; b@y.com", quoted values, "Name <a@x.com>" and "mailto:a@x.com".
+function recipients(raw) {
+  const found = String(raw || "").match(/[^\s@<>,;:"'()]+@[^\s@<>,;:"'()]+\.[^\s@<>,;:"'()]+/g) || [];
+  return [...new Set(found.map((s) => s.replace(/^mailto:/i, "")))];
+}
+
+// Describes a malformed TO_EMAIL for the log without revealing the address itself.
+function describeShape(raw) {
+  const s = String(raw || "");
+  return JSON.stringify({ length: s.length, atSigns: (s.match(/@/g) || []).length, hasQuotes: /["']/.test(s), hasSpaces: /\s/.test(s) });
+}
 
 function clean(s, max) {
   return s.replace(/[\r\n]+/g, " ").trim().slice(0, max);
