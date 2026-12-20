@@ -4,240 +4,199 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>AMORIlab by W3FDE</title>
-  <meta name="description" content="AMORIlab by W3FDE — homelab design, amateur radio, and professional radio communications engineering.">
-  <meta name="theme-color" content="#0b0f14">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b0f14'/%3E%3Cpath d='M4 20 Q8 8 12 20 T20 20 T28 20' stroke='%2339ff88' stroke-width='2.5' fill='none'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="styles.css">
+  <meta name="description" content="AMORIlab: Riley (W3FDE) and Whitney share their radio, homelab, 3D printing and crafting projects, plus Crafts by Whit print requests.">
+  <meta name="theme-color" content="#7a6446">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%237a6446'/%3E%3Cpath d='M6 19 Q10 9 14 19 T22 19 T28 17' stroke='%23fff' stroke-width='2.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <script src="/assets/js/site.js" defer></script>
 </head>
-<body>
-
+<body data-page="home">
+  <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
-    <nav class="nav wrap" aria-label="Primary">
-      <a class="brand" href="#top" aria-label="AMORIlab home">
-        <span class="brand-mark" aria-hidden="true"></span>
-        AMORI<span class="accent">lab</span>
+    <nav class="nav wrap" aria-label="Main">
+      <a class="brand" href="/">
+        <span class="brand-logo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 14c2-6 4-6 6 0s4 6 6 0 4-6 6 0"/></svg></span>
+        <span class="brand-text">AMORI<span>lab</span><small>by W3FDE</small></span>
       </a>
-      <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Toggle menu">
-      <label for="nav-toggle" class="nav-burger" aria-hidden="true"><span></span></label>
-      <ul class="nav-links">
-        <li><a href="#about">About</a></li>
-        <li><a href="#radio">Radio</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#lab">Lab Work</a></li>
-        <li><a href="#contact" class="nav-cta">Contact</a></li>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
+        <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="/" data-nav="home">Home</a></li>
+        <li><a href="/about.html" data-nav="about">About us</a></li>
+        <li><a href="/projects.html" data-nav="projects">Projects</a></li>
+        <li><a href="/lab.html" data-nav="lab">Lab</a></li>
+        <li><a href="/crafts.html" data-nav="crafts">Crafts by Whit</a></li>
+        <li><a href="/store.html" data-nav="store">Store</a></li>
+        <li><a href="/print-shop.html" data-nav="print" class="btn btn-primary btn-sm">Request a print</a></li>
       </ul>
     </nav>
   </header>
 
-  <main id="top">
-
-    <!-- HERO -->
+  <main id="main">
     <section class="hero">
       <div class="wrap hero-grid">
         <div>
-          <p class="eyebrow"><span class="dot"></span> Station W3FDE &middot; on the air</p>
-          <h1>Homelabs engineered like<br><span class="accent">critical comms</span> infrastructure.</h1>
-          <p class="lede">AMORIlab is where I design, build, and document self-hosted infrastructure, RF systems, and network labs &mdash; built with the same discipline I bring to professional two-way radio work.</p>
-          <div class="hero-actions">
-            <a href="#projects" class="btn btn-primary">View projects</a>
-            <a href="#lab" class="btn btn-ghost">Inside the lab</a>
+          <span class="eyebrow">AMORIlab &middot; Riley &amp; Whitney</span>
+          <h1>Radio, tech and crafting from our family workshop.</h1>
+          <p class="lede">We're Riley and Whitney: a radio communications technician and a pharmacy technician who are also parents, and endlessly curious about tech and crafting. AMORIlab is where we bring our hobbies together and share what we make in our downtime.</p>
+          <div class="actions">
+            <a href="/about.html" class="btn btn-primary">Meet us</a>
+            <a href="/crafts.html" class="btn btn-outline">See Whitney's crafts</a>
           </div>
         </div>
-
-        <aside class="console" aria-label="Station status">
-          <div class="console-head">
-            <span></span><span></span><span></span>
-            <code>w3fde@amorilab:~</code>
-          </div>
-          <pre><code><span class="c-mut">$</span> status --station
-<span class="c-key">callsign</span>   W3FDE
-<span class="c-key">lab</span>        AMORIlab
-<span class="c-key">focus</span>      homelab · RF · LMR
-<span class="c-key">uptime</span>     <span class="c-ok">● all systems nominal</span>
-
-<span class="c-mut">$</span> ls ./services
-tn-tac-bridge  allstar  echolink
-dmr  ysf  wires-x  nxdn
-p25  hoip<span class="cursor">_</span></code></pre>
-        </aside>
-      </div>
-
-      <div class="wrap">
-        <ul class="stats">
-          <li><strong>W3FDE</strong><span>Amateur Extra class operator</span></li>
-          <li><strong>P25 &middot; DMR</strong><span>Radio communications technician</span></li>
-          <li><strong>24/7</strong><span>Self-hosted lab infrastructure</span></li>
-          <li><strong>Digital</strong><span>Voice, data &amp; linked repeaters</span></li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- ABOUT -->
-    <section id="about" class="section">
-      <div class="wrap two-col">
-        <div>
-          <p class="kicker">01 &mdash; About</p>
-          <h2>Signal, systems, and a little solder smoke.</h2>
-        </div>
-        <div class="prose">
-          <p>I'm the operator behind <strong>W3FDE</strong> and the builder behind <strong>AMORIlab</strong>. By day I work as a radio communications technician on P25 and DMR systems, keeping the radios people depend on working when it matters. I'm also the founder and State Director of the <strong>Tennessee Amateur Radio Association</strong>, a 501(c)(3) nonprofit for amateur radio advocacy and advancement.</p>
-          <p>AMORIlab is my self-hosted sandbox for both worlds: a place to test and build radio programs that move LMR and amateur radio forward. It's also home to the <strong>TN TAC Simplex Node Hub</strong> for AllStarLink.</p>
-          <ul class="tags">
-            <li>Homelab design</li><li>Networking</li><li>Virtualization</li>
-            <li>Land mobile radio</li><li>P25</li><li>DMR</li><li>Amateur radio</li><li>Automation</li>
+        <div class="hero-card">
+          <h3>What's happening at the lab</h3>
+          <ul class="hero-list">
+            <li><span class="badge-dot"></span><div><strong>Crafts by Whit is open</strong><span>Custom prints, crafts and one-of-a-kind pieces.</span></div></li>
+            <li><span class="badge-dot"></span><div><strong>UniFi upgrades</strong><span>Upgrading the lab network to UniFi.</span></div></li>
+            <li><span class="badge-dot"></span><div><strong>New server rack build</strong><span>Building a new server rack for the lab.</span></div></li>
           </ul>
         </div>
       </div>
     </section>
 
-    <!-- RADIO -->
-    <section id="radio" class="section section-alt">
+    <section class="section">
       <div class="wrap">
-        <p class="kicker">02 &mdash; Radio</p>
-        <h2>On the air &amp; on the job.</h2>
-        <p class="section-lede">Radio is both my hobby and my profession. Here's how the two sides fit together.</p>
-
-        <div class="cards cards-2">
-          <article class="card card-feature">
-            <div class="card-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M12 13v8M8 21h8M12 13a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM7.8 15.2a6 6 0 0 1 0-8.4M16.2 6.8a6 6 0 0 1 0 8.4M5 18a10 10 0 0 1 0-14M19 4a10 10 0 0 1 0 14"/></svg>
-            </div>
-            <h3>Amateur Radio &middot; W3FDE</h3>
-            <p>Amateur Extra class operator who enjoys the technical side of the hobby as much as the contacts. My focus is digital voice and data, and on linking radios and repeaters together over the network.</p>
-            <ul class="checklist">
-              <li>Amateur Extra class license</li>
-              <li>Digital modes: DMR, FT8, APRS</li>
-              <li>Repeater systems &amp; internet linking</li>
-              <li>Hotspots &amp; networked nodes (AllStarLink, EchoLink)</li>
-              <li>Bridging RF gear into the homelab</li>
-            </ul>
-          </article>
-
-          <article class="card card-feature">
-            <div class="card-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9Z"/></svg>
-            </div>
-            <h3>Radio Communications Technician</h3>
-            <p>Professionally, I keep mission-critical digital voice and data communications working on P25 and DMR systems.</p>
-            <ul class="checklist">
-              <li>P25 digital radio systems</li>
-              <li>DMR / MOTOTRBO systems</li>
-              <li>Radio programming &amp; fleet management</li>
-              <li>Infrastructure &amp; repeater maintenance</li>
-              <li>RF testing &amp; troubleshooting</li>
-            </ul>
-          </article>
+        <div class="section-head">
+          <span class="eyebrow">What we do</span>
+          <h2>Two hobbies, one workshop</h2>
+          <p>Riley's radio and homelab projects on one side, Whitney's prints and crafts on the other, and a shop where you can get something made.</p>
+        </div>
+        <div class="grid grid-4">
+          <a class="card" href="/lab.html">
+            <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 13v8M8 21h8M12 13a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM7.8 15.2a6 6 0 0 1 0-8.4M16.2 6.8a6 6 0 0 1 0 8.4M5 18a10 10 0 0 1 0-14M19 4a10 10 0 0 1 0 14"/></svg></div>
+            <h3>Radio &amp; homelab</h3>
+            <p>Riley's rack, radio linking systems and the projects that keep amateurs connected.</p>
+            <span class="more">Inside the lab &rarr;</span>
+          </a>
+          <a class="card" href="/crafts.html">
+            <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 3l2.4 5 5.6.8-4 3.9.9 5.5L12 15.6 7.1 18.2 8 12.7 4 8.8 9.6 8z"/></svg></div>
+            <h3>Crafts by Whit</h3>
+            <p>Whitney's gallery of 3D prints, crafts and one-of-a-kind pieces.</p>
+            <span class="more">See her work &rarr;</span>
+          </a>
+          <a class="card" href="/print-shop.html">
+            <div class="icon"><svg viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v7H6z"/></svg></div>
+            <h3>Print requests</h3>
+            <p>Found something you want printed? Send us the file or the idea and we'll quote it.</p>
+            <span class="more">Request a print &rarr;</span>
+          </a>
+          <a class="card" href="/store.html">
+            <div class="icon"><svg viewBox="0 0 24 24"><path d="M3 9l1.5-5h15L21 9M3 9h18M3 9v11h18V9M9 20v-6h6v6"/></svg></div>
+            <h3>Store</h3>
+            <p>Ready-made prints and radio accessories, available to request.</p>
+            <span class="more">Browse items &rarr;</span>
+          </a>
         </div>
       </div>
     </section>
 
-    <!-- PROJECTS -->
-    <section id="projects" class="section">
+    <section class="section section-soft">
       <div class="wrap">
-        <p class="kicker">03 &mdash; Projects</p>
-        <h2>What I've built.</h2>
-        <p class="section-lede">Systems and organizations that connect radio operators across Tennessee and beyond.</p>
-
-        <div class="cards cards-3">
-          <article class="card project">
-            <span class="status status-live">Active</span>
-            <h3>TN TAC System</h3>
-            <p>A multi-mode bridge that brings AllStar, EchoLink, DMR, YSF, WIRES-X, NXDN, P25 and HOIP together on one system, so amateurs on different networks and radios can all talk to each other.</p>
-            <ul class="stack"><li>AllStarLink</li><li>EchoLink</li><li>DMR</li><li>YSF</li><li>WIRES-X</li><li>NXDN</li><li>P25</li><li>HOIP</li></ul>
-          </article>
-
-          <article class="card project">
-            <span class="status status-live">Founder</span>
-            <h3>Tennessee Amateur Radio Association</h3>
-            <p>Founder and State Director of a 501(c)(3) nonprofit dedicated to the advocacy and advancement of amateur radio in Tennessee.</p>
-            <ul class="stack"><li>501(c)(3) nonprofit</li><li>Advocacy</li><li>Advancement</li><li>Statewide</li></ul>
-          </article>
-
-          <article class="card project">
-            <span class="status status-live">Active</span>
-            <h3>AMORIlab</h3>
-            <p>A self-hosted sandbox and radio infrastructure lab for testing and building radio programs that move both LMR and amateur radio forward.</p>
-            <ul class="stack"><li>Self-hosted</li><li>Radio infrastructure</li><li>LMR</li><li>Amateur radio</li></ul>
-          </article>
+        <div class="section-head">
+          <span class="eyebrow">Meet us</span>
+          <h2>The people behind AMORIlab</h2>
         </div>
-      </div>
-    </section>
-
-    <!-- LAB WORK -->
-    <section id="lab" class="section section-alt">
-      <div class="wrap">
-        <p class="kicker">04 &mdash; Lab Work</p>
-        <h2>Inside the AMORIlab rack.</h2>
-        <p class="section-lede">One rack running the TN TAC bridge and the LMR and amateur radio test bench, from top to bottom.</p>
-
-        <div class="lab-grid">
-          <div class="rack" aria-label="Rack diagram, top to bottom">
-            <div class="rack-title">RACK-01 &middot; AMORIlab</div>
-            <div class="ru ru-2"><span class="led ok"></span>Systems status screen</div>
-            <div class="ru"><span class="led ok"></span>Yaesu FTM-200DR &middot; HRI-200</div>
-            <div class="ru"><span class="led ok"></span>Motorola CM300</div>
-            <div class="ru"><span class="led ok"></span>MMDVM &middot; P25</div>
-            <div class="ru"><span class="led ok"></span>MMDVM &middot; YSF</div>
-            <div class="ru"><span class="led ok"></span>Power supply unit</div>
-            <div class="ru ru-2"><span class="led ok"></span>Dell PowerEdge T430 &middot; 256&nbsp;GB &middot; 10&nbsp;TB</div>
-            <div class="ru ru-2"><span class="led ok"></span>Motorola XPR&nbsp;8400 &middot; DMR repeater</div>
-            <div class="ru"><span class="led ok"></span>UPS &middot; battery backup</div>
+        <div class="grid grid-2">
+          <div class="card">
+            <span class="pill">Riley &middot; W3FDE</span>
+            <h3>Radio communications technician</h3>
+            <p>Works on P25 and DMR radio systems by day. Amateur Extra operator, founder and State Director of the Tennessee Amateur Radio Association, and the builder behind the AMORIlab rack.</p>
+            <a class="more" href="/projects.html">Riley's projects &rarr;</a>
           </div>
-
-          <ol class="layers">
-            <li>
-              <span class="layer-num">01</span>
-              <div><h3>Systems Status Screen</h3><p>A live display at the top of the rack showing the health of every system and link at a glance.</p></div>
-            </li>
-            <li>
-              <span class="layer-num">02</span>
-              <div><h3>Bridging &amp; Linking Radios</h3><p>A Yaesu FTM-200DR with an HRI-200, a Motorola CM300, and MMDVM P25 and YSF interfaces bridge and link AllStarLink, WIRES-X and YSF for the TN TAC System.</p></div>
-            </li>
-            <li>
-              <span class="layer-num">03</span>
-              <div><h3>Dell PowerEdge T430</h3><p>The lab's main server, with 256&nbsp;GB of RAM and 10&nbsp;TB of storage, running the self-hosted bridge software and test environments.</p></div>
-            </li>
-            <li>
-              <span class="layer-num">04</span>
-              <div><h3>Motorola XPR&nbsp;8400 DMR Repeater</h3><p>A commercial-grade DMR repeater for testing and building radio programs on real LMR hardware.</p></div>
-            </li>
-            <li>
-              <span class="layer-num">05</span>
-              <div><h3>Power &amp; Backup</h3><p>A dedicated power supply for the radio gear and a UPS that keeps the whole rack on the air through outages.</p></div>
-            </li>
-          </ol>
+          <div class="card">
+            <span class="pill pill-purple">Whitney &middot; Crafts by Whit</span>
+            <h3>Pharmacy technician</h3>
+            <p>Works as a pharmacy technician, and is the maker behind Crafts by Whit: 3D prints, crafts and one-of-a-kind pieces.</p>
+            <a class="more more-purple" href="/crafts.html">Whitney's work &rarr;</a>
+          </div>
         </div>
-
-        <div class="cards cards-3 services">
-          <div class="card mini"><h3>Multi-mode bridging</h3><p>Linking AllStar, EchoLink, DMR, YSF, WIRES-X, NXDN, P25 and HOIP into the TN TAC System.</p></div>
-          <div class="card mini"><h3>LMR &amp; amateur testing</h3><p>A sandbox for building and testing radio programs on commercial and amateur equipment.</p></div>
-          <div class="card mini"><h3>Always on</h3><p>Self-hosted, monitored and battery-backed so the system stays up for the amateurs who use it.</p></div>
-        </div>
+        <p class="center" style="margin-top:28px"><a href="/about.html" class="btn btn-outline">Read our story</a></p>
       </div>
     </section>
 
-    <!-- CONTACT -->
-    <section id="contact" class="section">
-      <div class="wrap contact">
-        <p class="kicker">05 &mdash; Contact</p>
-        <h2>Let's make contact.</h2>
-        <p class="section-lede">Questions about a build, a radio project, or just want to swap QSLs? Reach out.</p>
-        <div class="hero-actions center">
-          <a class="btn btn-primary" href="https://github.com/amorilab" target="_blank" rel="noopener">GitHub &middot; amorilab</a>
-          <a class="btn btn-ghost" href="https://www.qrz.com/db/W3FDE" target="_blank" rel="noopener">QRZ &middot; W3FDE</a>
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">Projects</span>
+          <h2>What we've built</h2>
         </div>
-        <p class="sign-off">73 de W3FDE</p>
+        <div class="grid grid-3">
+          <div class="card">
+            <span class="pill">Active</span>
+            <h3>TN TAC System</h3>
+            <p>A multi-mode bridge so amateurs on AllStar, EchoLink, DMR, YSF, WIRES-X, NXDN, P25 and HOIP can all talk on one system.</p>
+          </div>
+          <div class="card">
+            <span class="pill">Founder</span>
+            <h3>Tennessee Amateur Radio Association</h3>
+            <p>Riley founded and directs this 501(c)(3) nonprofit for amateur radio advocacy and advancement.</p>
+          </div>
+          <div class="card">
+            <span class="pill pill-purple">Open</span>
+            <h3>Crafts by Whit</h3>
+            <p>Whitney's print and craft shop, with a gallery of her work and custom print requests.</p>
+          </div>
+        </div>
+        <p class="center" style="margin-top:28px"><a href="/projects.html" class="btn btn-outline">All projects</a></p>
       </div>
     </section>
 
+    <section class="section" style="padding-top:0">
+      <div class="wrap">
+        <div class="cta-band">
+          <div>
+            <h2>Have something you need printed?</h2>
+            <p>Upload your STL or 3MF file, or describe the part. You'll get a quote before anything is printed.</p>
+          </div>
+          <a href="/print-shop.html#request" class="btn btn-light">Start a print request</a>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
-    <div class="wrap footer-inner">
-      <span>&copy; <span id="yr">2026</span> AMORIlab by W3FDE</span>
-      <span class="c-mut">Built by hand &middot; HTML &amp; CSS</span>
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="/">
+            <span class="brand-logo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 14c2-6 4-6 6 0s4 6 6 0 4-6 6 0"/></svg></span>
+            <span class="brand-text">AMORI<span>lab</span><small>by W3FDE</small></span>
+          </a>
+          <p>Radio, tech and crafting from Riley and Whitney's family workshop in Tennessee.</p>
+        </div>
+        <div>
+          <h4>Shop</h4>
+          <ul>
+            <li><a href="/print-shop.html">3D print requests</a></li>
+            <li><a href="/store.html">Store</a></li>
+            <li><a href="/crafts.html">Crafts by Whit</a></li>
+            <li><a href="/print-shop.html#faq">Print shop FAQ</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Lab</h4>
+          <ul>
+            <li><a href="/about.html">About us</a></li>
+            <li><a href="/projects.html">Projects</a></li>
+            <li><a href="/lab.html">Inside the lab</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Elsewhere</h4>
+          <ul>
+            <li><a href="https://www.qrz.com/db/W3FDE" target="_blank" rel="noopener">QRZ &middot; W3FDE</a></li>
+            <li><a href="https://tnara.org" target="_blank" rel="noopener">Tennessee Amateur Radio Association</a></li>
+            <li><a href="https://github.com/amorilab" target="_blank" rel="noopener">GitHub</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; <span data-year>2026</span> AMORIlab by W3FDE. All rights reserved.</span>
+        <span>73 de W3FDE</span>
+      </div>
     </div>
   </footer>
-
 </body>
 </html>

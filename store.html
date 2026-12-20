@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Store | Crafts by Whit</title>
+  <meta name="description" content="Ready-made 3D prints and radio accessories from Crafts by Whit.">
+  <meta name="theme-color" content="#7a6446">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%237a6446'/%3E%3Cpath d='M6 19 Q10 9 14 19 T22 19 T28 17' stroke='%23fff' stroke-width='2.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <script src="/assets/js/site.js" defer></script>
+</head>
+<body data-page="store">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="nav wrap" aria-label="Main">
+      <a class="brand" href="/">
+        <span class="brand-logo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 14c2-6 4-6 6 0s4 6 6 0 4-6 6 0"/></svg></span>
+        <span class="brand-text">AMORI<span>lab</span><small>by W3FDE</small></span>
+      </a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
+        <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="/" data-nav="home">Home</a></li>
+        <li><a href="/about.html" data-nav="about">About us</a></li>
+        <li><a href="/projects.html" data-nav="projects">Projects</a></li>
+        <li><a href="/lab.html" data-nav="lab">Lab</a></li>
+        <li><a href="/crafts.html" data-nav="crafts">Crafts by Whit</a></li>
+        <li><a href="/store.html" data-nav="store">Store</a></li>
+        <li><a href="/print-shop.html" data-nav="print" class="btn btn-primary btn-sm">Request a print</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="page-head">
+      <div class="wrap">
+        <div class="crumbs"><a href="/">Home</a> / Store</div>
+        <h1>Store</h1>
+        <p>Ready-made prints and radio accessories from Crafts by Whit. Choose an item and send a request to buy, and we'll reply with payment and delivery details.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="notice info" id="sample-note">These are sample listings. Replace them in <code>data/products.json</code> before launch.</div>
+        <div class="store-bar">
+          <div class="filters" id="filters" role="group" aria-label="Filter by category"></div>
+          <label class="search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+            <input type="search" id="store-search" placeholder="Search items" aria-label="Search items">
+          </label>
+        </div>
+        <div class="products" id="products" aria-live="polite">
+          <p class="empty">Loading items&hellip;</p>
+        </div>
+        <noscript><p class="empty">Turn on JavaScript to browse the store.</p></noscript>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0">
+      <div class="wrap">
+        <div class="cta-band">
+          <div>
+            <h2>Don't see what you need?</h2>
+            <p>Most items can be made in other colors or sizes, and custom parts are always welcome.</p>
+          </div>
+          <a href="/print-shop.html#request" class="btn btn-light">Request a custom print</a>
+        </div>
+      </div>
+    </section>
+
+    <dialog id="order-dialog" aria-labelledby="order-title">
+      <div class="dialog-head">
+        <h2 id="order-title">Request to buy</h2>
+        <button class="dialog-close" type="button" data-close aria-label="Close">&times;</button>
+      </div>
+      <div class="dialog-body">
+        <div class="dialog-item"><strong id="order-item">Item</strong><span class="price" id="order-price"></span></div>
+        <form id="order-form" data-form="order" novalidate>
+          <input type="hidden" name="_form" value="order">
+          <input type="hidden" name="_subject" value="New store order request">
+          <input type="hidden" name="Item" id="order-item-field">
+          <input type="hidden" name="Listed price" id="order-price-field">
+          <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
+          <div class="form-grid">
+            <div class="field">
+              <label for="o-name">Name <span class="req">*</span></label>
+              <input id="o-name" name="Name" type="text" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label for="o-email">Email <span class="req">*</span></label>
+              <input id="o-email" name="_replyto" type="email" autocomplete="email" required>
+            </div>
+            <div class="field">
+              <label for="o-qty">Quantity <span class="req">*</span></label>
+              <input id="o-qty" name="Quantity" type="number" min="1" max="100" value="1" required>
+            </div>
+            <div class="field">
+              <label for="o-delivery">Delivery</label>
+              <select id="o-delivery" name="Delivery"><option>Local pickup</option><option>Ship to me</option></select>
+            </div>
+            <div class="field full">
+              <label for="o-notes">Color, options or questions</label>
+              <textarea id="o-notes" name="Notes" style="min-height:90px" placeholder="Color choice, custom text, shipping ZIP code..."></textarea>
+            </div>
+            <div class="field full" data-turnstile></div>
+          </div>
+          <div class="form-foot">
+            <small>No payment now. We'll email you to confirm.</small>
+            <button class="btn btn-primary" type="submit">Send request</button>
+          </div>
+          <div class="notice" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </dialog>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="/">
+            <span class="brand-logo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 14c2-6 4-6 6 0s4 6 6 0 4-6 6 0"/></svg></span>
+            <span class="brand-text">AMORI<span>lab</span><small>by W3FDE</small></span>
+          </a>
+          <p>Radio, tech and crafting from Riley and Whitney's family workshop in Tennessee.</p>
+        </div>
+        <div>
+          <h4>Shop</h4>
+          <ul>
+            <li><a href="/print-shop.html">3D print requests</a></li>
+            <li><a href="/store.html">Store</a></li>
+            <li><a href="/crafts.html">Crafts by Whit</a></li>
+            <li><a href="/print-shop.html#faq">Print shop FAQ</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Lab</h4>
+          <ul>
+            <li><a href="/about.html">About us</a></li>
+            <li><a href="/projects.html">Projects</a></li>
+            <li><a href="/lab.html">Inside the lab</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Elsewhere</h4>
+          <ul>
+            <li><a href="https://www.qrz.com/db/W3FDE" target="_blank" rel="noopener">QRZ &middot; W3FDE</a></li>
+            <li><a href="https://tnara.org" target="_blank" rel="noopener">Tennessee Amateur Radio Association</a></li>
+            <li><a href="https://github.com/amorilab" target="_blank" rel="noopener">GitHub</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; <span data-year>2026</span> AMORIlab by W3FDE. All rights reserved.</span>
+        <span>73 de W3FDE</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

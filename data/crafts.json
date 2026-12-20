@@ -1,0 +1,11 @@
+{
+  "_help": "Crafts by Whit gallery. Each piece needs title and category; description and image are optional. Put photos in assets/img/crafts/ and set image to a path like /assets/img/crafts/dragon.jpg (square photos look best). Delete sample: true once a piece is real; the sample banner disappears when no piece has it.",
+  "pieces": [
+    { "title": "Articulated Dragon", "category": "3D prints", "description": "A flexible, fully jointed dragon printed in one piece in a color-shifting silk filament.", "image": "", "sample": true },
+    { "title": "Layered Mountain Wall Art", "category": "Home decor", "description": "Multi-color layered print of a mountain range, framed and ready to hang.", "image": "", "sample": true },
+    { "title": "Holiday Ornament Set", "category": "Seasonal", "description": "A set of personalized ornaments with names printed in raised lettering.", "image": "", "sample": true },
+    { "title": "Succulent Planters", "category": "Home decor", "description": "Geometric planters with drainage trays, printed in matte pastel colors.", "image": "", "sample": true },
+    { "title": "Custom Keychains", "category": "Gifts", "description": "Two-color name and logo keychains, made in batches for events and gifts.", "image": "", "sample": true },
+    { "title": "Desk Organizer", "category": "3D prints", "description": "A modular desk organizer with pen cups, a phone stand and a drawer.", "image": "", "sample": true }
+  ]
+}

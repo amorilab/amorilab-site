@@ -1,0 +1,18 @@
+// Cloudflare Worker for the w3fde.com print request and store order forms.
+// Deploy from this folder:  npx wrangler deploy
+// Then add the two secrets:  npx wrangler secret put TURNSTILE_SECRET
+//                            npx wrangler secret put RESEND_API_KEY
+{
+  "name": "amorilab-forms",
+  "main": "amorilab-forms.js",
+  "compatibility_date": "2025-09-01",
+  // Cloudflare creates the forms.w3fde.com DNS record for this automatically.
+  "routes": [{ "pattern": "forms.w3fde.com", "custom_domain": true }],
+  "vars": {
+    "ALLOWED_ORIGINS": "https://w3fde.com,https://www.w3fde.com",
+    // Change these two before deploying.
+    "TO_EMAIL": "you@example.com",
+    "FROM_EMAIL": "Crafts by Whit <prints@w3fde.com>"
+  },
+  "observability": { "enabled": true }
+}
